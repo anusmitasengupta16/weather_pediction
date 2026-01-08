@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🌌 PAGE HEADER -->
+<section style="
+    background: linear-gradient(135deg, #68d8d8, #1c1c2c);
+    color:#e6e6e6;
+    padding:80px 20px;
+    text-align:center;
+">
+  <h1 style="font-weight:bold; font-size:3rem;">
+    Contact <span style="color:#00eaff;">WeatherPredict</span>
+  </h1>
+  <p style="font-size:1.2rem; opacity:0.85; margin-top:10px;">
+    Have questions, feedback, or ideas about WeatherPredict? We’d love to hear from you.
+  </p>
+</section>
+
+<!-- ✅ SUCCESS POPUP -->
+<div id="successPopup" style="
+    position: fixed;
+    inset:0;
+    background: rgba(0,0,0,0.55);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+">
+  <div style="
+      background:#0b0f1a;
+      padding:25px 40px;
+      border-radius:16px;
+      text-align:center;
+      animation: pop 0.35s ease-out;
+      color:#e6e6e6;
+  ">
+    <div style="margin:auto; width:70px; height:70px;">
+      <svg viewBox="0 0 52 52" style="width:100%; height:100%; stroke:#00eaff; stroke-width:4; fill:none; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:166; stroke-dashoffset:166; animation: dash 0.9s ease forwards;">
+        <circle cx="26" cy="26" r="25"/>
+        <path d="M14 27 l8 8 l16 -16"/>
+      </svg>
+    </div>
+    <h4 style="color:#00eaff; font-weight:bold; margin-top:20px;">Message Sent!</h4>
+    <p>Your message has been received.<br>We'll get back to you soon!</p>
+  </div>
+</div>
+
+<style>
+/* Popup Animations */
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes dash { to { stroke-dashoffset: 0; } }
+
+/* Glass Cards */
+.glass-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    color: #e6e6e6;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(0, 187, 255, 0.45);
+    border-color: rgba(0, 179, 255, 0.35);
+}
+.form-control {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #fff;
+    padding: 14px;
+}
+.form-control:focus {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+}
+.glow-btn {
+    transition: all 0.3s ease;
+}
+.glow-btn:hover {
+    box-shadow: 0 0 18px rgba(0, 170, 255, 0.6);
+}
+</style>
+
+<!-- ✨ CONTACT GRID -->
+<section style="max-width:1200px; margin:auto; padding:60px 20px;">
+  <div style="display:flex; flex-wrap:wrap; gap:30px;">
+
+    <!-- ✅ Contact Form -->
+    <div style="flex:1; min-width:320px;">
+      <div class="glass-card" style="padding:30px;">
+        <h3 style="color:#00eaff; font-weight:bold; margin-bottom:15px;">✉️ Send Us a Message</h3>
+        <p style="opacity:0.8; margin-bottom:25px;">
+          Whether you’re curious about WeatherPredict, need help using it, or want to collaborate — just drop a message.
+        </p>
+
+        <form method="POST" id="contactForm">
+          <div style="margin-bottom:15px;">
+            <label style="display:block; margin-bottom:5px;">Your Name</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+
+          <div style="margin-bottom:15px;">
+            <label style="display:block; margin-bottom:5px;">Email Address</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+
+          <div style="margin-bottom:15px;">
+            <label style="display:block; margin-bottom:5px;">Message</label>
+            <textarea name="message" class="form-control" rows="5" required></textarea>
+          </div>
+
+          <button class="glow-btn" style="
+              background:#00eaff;
+              color:#0b0f1a;
+              padding:12px 25px;
+              border:none;
+              border-radius:12px;
+              font-weight:bold;
+              width:100%;
+          ">
+            📨 Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ✅ Contact Info Cards -->
+    <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:20px;">
+
+      <div class="glass-card" style="padding:20px;">
+        <h4 style="color:#00eaff; font-weight:bold; margin-bottom:10px;">🎧 Support</h4>
+        <p style="margin:5px 0;">📧 support@weatherpredict.com</p>
+        <p style="margin:0;">⏱️ Response time: <b>within 6 hours</b></p>
+      </div>
+
+      <div class="glass-card" style="padding:20px;">
+        <h4 style="color:#00eaff; font-weight:bold; margin-bottom:10px;">📍 Headquarters</h4>
+        <p style="margin:0;">Kolkata, West Bengal<br>India – 700001</p>
+      </div>
+
+      <div class="glass-card" style="padding:20px;">
+        <h4 style="color:#00eaff; font-weight:bold; margin-bottom:10px;">📞 Contact</h4>
+        <p style="margin:5px 0;">+91 98765 43210</p>
+        <p style="opacity:0.8; margin:0;">Mon–Sat • 10 AM – 7 PM</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 🌍 MAP -->
+<section style="max-width:1200px; margin:auto; padding:50px 20px;">
+  <h3 style="text-align:center; color:#00eaff; font-weight:bold; margin-bottom:25px;">Find Us Here</h3>
+  <div class="glass-card" style="overflow:hidden; border-radius:16px;">
+    <iframe
+      src="https://maps.google.com/maps?q=kolkata%20west%20bengal&t=&z=13&ie=UTF8&iwloc=&output=embed"
+      width="100%" height="350" style="border:0;" allowfullscreen loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- ✅ POPUP SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("contactForm");
+  const popup = document.getElementById("successPopup");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    popup.style.display = "flex";
+    setTimeout(() => {
+      popup.style.display = "none";
+      form.submit();
+    }, 2200);
+  });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,685 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+@keyframes fadeInUp { from {opacity:0; transform:translateY(40px);} to {opacity:1; transform:translateY(0);} }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes floatIcon { 0% {transform:translateY(0);} 50% {transform:translateY(-15px);} 100% {transform:translateY(0);} }
+</style>
+
+<!-- HERO HEADER -->
+<div style="
+    text-align:center;
+    margin-bottom:50px;
+    padding:80px 20px;
+    position:relative;
+    background:linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1501630834273-4b5604d2ee31?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+    border-radius:20px;
+    animation:fadeInUp 1.5s ease;
+">
+    <h1 style="
+        font-size:3rem;
+        margin-bottom:20px;
+        background:linear-gradient(90deg,#00eaff,#00ff9d);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        animation:fadeInUp 2s ease;
+    ">About Weather Prediction</h1>
+    <p style="
+        max-width:850px;
+        margin:auto;
+        opacity:0.9;
+        font-size:1.15rem;
+        animation:fadeInUp 2.2s ease;
+    ">
+        Weather prediction plays a crucial role in daily life by helping individuals,
+        businesses, and governments prepare for environmental conditions.
+        Our platform delivers accurate, real-time weather insights with engaging visuals and modern design.
+    </p>
+    <div style="margin-top:30px; display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+        <div style="
+            background:rgba(255,255,255,0.15);
+            padding:15px 25px;
+            border-radius:30px;
+            font-weight:bold;
+            color:#fff;
+            box-shadow:0 5px 20px rgba(0,255,200,0.3);
+            transition:0.4s;
+        "
+        onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 10px 30px rgba(0,255,200,0.6)';"
+        onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 5px 20px rgba(0,255,200,0.3)';">
+            🌡 Real-time Temperature
+        </div>
+        <div style="
+            background:rgba(255,255,255,0.15);
+            padding:15px 25px;
+            border-radius:30px;
+            font-weight:bold;
+            color:#fff;
+            box-shadow:0 5px 20px rgba(0,255,200,0.3);
+            transition:0.4s;
+        "
+        onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 10px 30px rgba(0,255,200,0.6)';"
+        onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 5px 20px rgba(0,255,200,0.3)';">
+            💧 Humidity Monitoring
+        </div>
+        <div style="
+            background:rgba(255,255,255,0.15);
+            padding:15px 25px;
+            border-radius:30px;
+            font-weight:bold;
+            color:#fff;
+            box-shadow:0 5px 20px rgba(0,255,200,0.3);
+            transition:0.4s;
+        "
+        onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 10px 30px rgba(0,255,200,0.6)';"
+        onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 5px 20px rgba(0,255,200,0.3)';">
+            🌬 Wind & Pressure
+        </div>
+    </div>
+</div>
+
+<!-- INFO CARDS -->
+<section style="margin-top:60px; padding:20px;">
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4">
+            <div style="
+                background:linear-gradient(135deg, rgba(0,234,255,0.1), rgba(0,255,157,0.1));
+                border-radius:25px;
+                padding:40px;
+                height:100%;
+                text-align:center;
+                transition:0.5s;
+                animation:fadeInUp 1.5s ease;
+                position:relative;
+                overflow:hidden;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05) rotateZ(1deg)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.5)';"
+            onmouseout="this.style.transform='translateY(0) scale(1) rotateZ(0deg)'; this.style.boxShadow='none';">
+                
+                <!-- Floating icon -->
+                <div style="
+                    font-size:3rem;
+                    margin-bottom:20px;
+                    animation:floatIcon 3s ease-in-out infinite;
+                ">🌦️</div>
+
+                <h4 style="color:#00eaff; margin-bottom:15px; font-weight:bold;">What Is Weather Prediction?</h4>
+                <p style="font-size:1rem; opacity:0.95; line-height:1.5;">
+                    Forecasting atmospheric conditions such as temperature, humidity, wind, and rainfall using scientific data, sensors, and advanced computational models.
+                </p>
+
+                <!-- Decorative floating circles -->
+                <div style="
+                    position:absolute;
+                    width:60px;
+                    height:60px;
+                    background:rgba(0,234,255,0.1);
+                    border-radius:50%;
+                    top:-20px;
+                    left:-20px;
+                    animation:floatCircle 6s ease-in-out infinite alternate;
+                "></div>
+                <div style="
+                    position:absolute;
+                    width:40px;
+                    height:40px;
+                    background:rgba(0,255,157,0.1);
+                    border-radius:50%;
+                    bottom:-15px;
+                    right:-15px;
+                    animation:floatCircle 5s ease-in-out infinite alternate;
+                "></div>
+
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4">
+            <div style="
+                background:linear-gradient(135deg, rgba(0,234,255,0.1), rgba(0,255,157,0.1));
+                border-radius:25px;
+                padding:40px;
+                height:100%;
+                text-align:center;
+                transition:0.5s;
+                animation:fadeInUp 1.7s ease;
+                position:relative;
+                overflow:hidden;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05) rotateZ(1deg)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.5)';"
+            onmouseout="this.style.transform='translateY(0) scale(1) rotateZ(0deg)'; this.style.boxShadow='none';">
+
+                <div style="font-size:3rem; margin-bottom:20px; animation:floatIcon 3s ease-in-out infinite;">⚙️</div>
+                <h4 style="color:#00eaff; margin-bottom:15px; font-weight:bold;">How This Website Works</h4>
+                <p style="font-size:1rem; opacity:0.95; line-height:1.5;">
+                    Live weather data is fetched from OpenWeatherMap API, processed with Flask, and displayed in a visually interactive format with charts, icons, and real-time updates.
+                </p>
+
+                <div style="
+                    position:absolute;
+                    width:50px;
+                    height:50px;
+                    background:rgba(0,234,255,0.1);
+                    border-radius:50%;
+                    top:-20px;
+                    right:10%;
+                    animation:floatCircle 7s ease-in-out infinite alternate;
+                "></div>
+                <div style="
+                    position:absolute;
+                    width:35px;
+                    height:35px;
+                    background:rgba(0,255,157,0.1);
+                    border-radius:50%;
+                    bottom:0px;
+                    left:5%;
+                    animation:floatCircle 6s ease-in-out infinite alternate;
+                "></div>
+
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4">
+            <div style="
+                background:linear-gradient(135deg, rgba(0,234,255,0.1), rgba(0,255,157,0.1));
+                border-radius:25px;
+                padding:40px;
+                height:100%;
+                text-align:center;
+                transition:0.5s;
+                animation:fadeInUp 1.9s ease;
+                position:relative;
+                overflow:hidden;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05) rotateZ(1deg)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.5)';"
+            onmouseout="this.style.transform='translateY(0) scale(1) rotateZ(0deg)'; this.style.boxShadow='none';">
+
+                <div style="font-size:3rem; margin-bottom:20px; animation:floatIcon 3s ease-in-out infinite;">🧠</div>
+                <h4 style="color:#00eaff; margin-bottom:15px; font-weight:bold;">Technologies Used</h4>
+                <p style="font-size:1rem; opacity:0.95; line-height:1.5;">
+                    Python (Flask), HTML, Bootstrap, JavaScript, and REST APIs power this platform to deliver a responsive, modern, and highly interactive user experience.
+                </p>
+
+                <div style="
+                    position:absolute;
+                    width:45px;
+                    height:45px;
+                    background:rgba(0,234,255,0.1);
+                    border-radius:50%;
+                    top:10%;
+                    left:-15px;
+                    animation:floatCircle 6.5s ease-in-out infinite alternate;
+                "></div>
+                <div style="
+                    position:absolute;
+                    width:30px;
+                    height:30px;
+                    background:rgba(0,255,157,0.1);
+                    border-radius:50%;
+                    bottom:5%;
+                    right:10%;
+                    animation:floatCircle 5.5s ease-in-out infinite alternate;
+                "></div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INLINE ANIMATIONS -->
+<style>
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes floatCircle {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(10px); }
+}
+</style>
+
+
+
+<!-- KEY FEATURES -->
+<section style="margin-top:90px; text-align:center; padding:20px;">
+    <h2 style="margin-bottom:35px; font-size:2.4rem; color:#00eaff; font-weight:bold; animation:fadeInUp 1.2s ease;">
+        Key Features of Our Platform
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- Feature 1 -->
+        <div class="col-md-3">
+            <div style="
+                background:linear-gradient(135deg, rgba(0,234,255,0.1), rgba(0,255,157,0.1));
+                padding:35px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                position:relative;
+                overflow:hidden;
+                animation:fadeInUp 1.4s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05) rotateZ(1deg)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.5)';"
+            onmouseout="this.style.transform='translateY(0) scale(1) rotateZ(0deg)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">🌡️</div>
+                <p style="font-size:1rem; opacity:0.95; font-weight:500;">Real-time Temperature Tracking</p>
+
+                <!-- Floating circle -->
+                <div style="
+                    position:absolute;
+                    width:40px;
+                    height:40px;
+                    background:rgba(0,234,255,0.1);
+                    border-radius:50%;
+                    top:-15px;
+                    left:-10px;
+                    animation:floatCircle 6s ease-in-out infinite alternate;
+                "></div>
+            </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-md-3">
+            <div style="
+                background:linear-gradient(135deg, rgba(0,234,255,0.1), rgba(0,255,157,0.1));
+                padding:35px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                position:relative;
+                overflow:hidden;
+                animation:fadeInUp 1.6s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05) rotateZ(1deg)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.5)';"
+            onmouseout="this.style.transform='translateY(0) scale(1) rotateZ(0deg)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">💧</div>
+                <p style="font-size:1rem; opacity:0.95; font-weight:500;">Humidity Monitoring</p>
+
+                <div style="
+                    position:absolute;
+                    width:35px;
+                    height:35px;
+                    background:rgba(0,255,157,0.1);
+                    border-radius:50%;
+                    bottom:-10px;
+                    right:-10px;
+                    animation:floatCircle 5.5s ease-in-out infinite alternate;
+                "></div>
+            </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-3">
+            <div style="
+                background:linear-gradient(135deg, rgba(0,234,255,0.1), rgba(0,255,157,0.1));
+                padding:35px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                position:relative;
+                overflow:hidden;
+                animation:fadeInUp 1.8s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05) rotateZ(1deg)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.5)';"
+            onmouseout="this.style.transform='translateY(0) scale(1) rotateZ(0deg)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">🌬️</div>
+                <p style="font-size:1rem; opacity:0.95; font-weight:500;">Wind Speed & Direction</p>
+
+                <div style="
+                    position:absolute;
+                    width:30px;
+                    height:30px;
+                    background:rgba(0,234,255,0.1);
+                    border-radius:50%;
+                    top:5%;
+                    right:-10px;
+                    animation:floatCircle 5.8s ease-in-out infinite alternate;
+                "></div>
+            </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="col-md-3">
+            <div style="
+                background:linear-gradient(135deg, rgba(0,234,255,0.1), rgba(0,255,157,0.1));
+                padding:35px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                position:relative;
+                overflow:hidden;
+                animation:fadeInUp 2s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05) rotateZ(1deg)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.5)';"
+            onmouseout="this.style.transform='translateY(0) scale(1) rotateZ(0deg)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">📊</div>
+                <p style="font-size:1rem; opacity:0.95; font-weight:500;">Visual Data Output</p>
+
+                <div style="
+                    position:absolute;
+                    width:40px;
+                    height:40px;
+                    background:rgba(0,255,157,0.1);
+                    border-radius:50%;
+                    bottom:-10px;
+                    left:-10px;
+                    animation:floatCircle 6s ease-in-out infinite alternate;
+                "></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INLINE ANIMATIONS -->
+<style>
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes floatCircle {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(10px); }
+}
+</style>
+
+
+<!-- OUR MISSION -->
+<section style="margin-top:100px; padding:60px 20px; text-align:center; position:relative; overflow:hidden; background:linear-gradient(135deg, rgba(0,234,255,0.05), rgba(0,255,157,0.05));">
+    
+    <!-- Decorative floating icons -->
+    <div style="
+        position:absolute;
+        top:10%;
+        left:5%;
+        font-size:2rem;
+        opacity:0.2;
+        animation:floatMission 6s ease-in-out infinite alternate;
+    ">☀️</div>
+    <div style="
+        position:absolute;
+        bottom:15%;
+        right:10%;
+        font-size:2.5rem;
+        opacity:0.2;
+        animation:floatMission 5s ease-in-out infinite alternate-reverse;
+    ">☁️</div>
+    <div style="
+        position:absolute;
+        top:20%;
+        right:30%;
+        font-size:2rem;
+        opacity:0.15;
+        animation:floatMission 7s ease-in-out infinite alternate;
+    ">🌧️</div>
+
+    <div style="
+        background:rgba(255,255,255,0.08);
+        padding:50px 40px;
+        border-radius:30px;
+        max-width:900px;
+        margin:auto;
+        transition:0.5s;
+        animation:fadeInUp 1.5s ease;
+        position:relative;
+        z-index:1;
+    "
+    onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 25px 60px rgba(0,255,200,0.4)';"
+    onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+        
+        <h3 style="color:#00eaff; margin-bottom:20px; font-size:2rem; animation:floatIcon 3s ease-in-out infinite;">🎯 Our Mission</h3>
+        <p style="opacity:0.9; font-size:1rem; line-height:1.6;">
+            To provide accurate, fast, and easily accessible weather predictions for everyone.  
+            We empower users to make informed decisions daily, whether planning travel, outdoor events, or agricultural activities.
+        </p>
+        
+        <p style="opacity:0.8; font-size:0.95rem; margin-top:15px;">
+            Our platform leverages modern APIs, real-time data processing, and an intuitive interface to make weather insights seamless and reliable.
+        </p>
+
+    </div>
+</section>
+
+<!-- INLINE ANIMATIONS -->
+<style>
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes floatMission {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(10px); }
+}
+</style>
+
+
+<!-- OUR PROCESS -->
+<section style="margin-top:100px; text-align:center; position:relative; padding:60px 20px; overflow:hidden; background:linear-gradient(135deg, rgba(0,234,255,0.05), rgba(0,255,157,0.05));">
+
+    <!-- Decorative floating icons -->
+    <div style="position:absolute; top:10%; left:5%; font-size:2rem; opacity:0.15; animation:floatProcess 6s ease-in-out infinite alternate;">☀️</div>
+    <div style="position:absolute; bottom:15%; right:8%; font-size:2.5rem; opacity:0.15; animation:floatProcess 5s ease-in-out infinite alternate-reverse;">🌤️</div>
+    <div style="position:absolute; top:20%; right:30%; font-size:2rem; opacity:0.12; animation:floatProcess 7s ease-in-out infinite alternate;">💨</div>
+
+    <h2 style="margin-bottom:35px; font-size:2.4rem; color:#00eaff; animation:fadeInUp 1.5s ease;">Our Process</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div style="
+                background:rgba(255,255,255,0.08);
+                padding:40px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                animation:fadeInUp 1.6s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.4)';"
+            onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">📍</div>
+                <h5 style="color:#00eaff; margin-bottom:10px;">Enter Location</h5>
+                <p style="opacity:0.9; font-size:0.95rem;">Users input their city or coordinates to get precise weather data.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div style="
+                background:rgba(255,255,255,0.08);
+                padding:40px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                animation:fadeInUp 1.8s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.4)';"
+            onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">🌐</div>
+                <h5 style="color:#00eaff; margin-bottom:10px;">API Fetch</h5>
+                <p style="opacity:0.9; font-size:0.95rem;">The system fetches real-time data from trusted weather APIs instantly.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div style="
+                background:rgba(255,255,255,0.08);
+                padding:40px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                animation:fadeInUp 2s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.4)';"
+            onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">⚙️</div>
+                <h5 style="color:#00eaff; margin-bottom:10px;">Data Processing</h5>
+                <p style="opacity:0.9; font-size:0.95rem;">Flask backend processes and organizes the fetched data for accurate predictions.</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div style="
+                background:rgba(255,255,255,0.08);
+                padding:40px;
+                border-radius:25px;
+                transition:0.5s;
+                text-align:center;
+                animation:fadeInUp 2.2s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.4)';"
+            onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='none';">
+                <div style="font-size:2.5rem; margin-bottom:15px; animation:floatIcon 3s ease-in-out infinite;">📊</div>
+                <h5 style="color:#00eaff; margin-bottom:10px;">Visual Output</h5>
+                <p style="opacity:0.9; font-size:0.95rem;">Results are displayed visually with charts, graphs, and interactive dashboards for easy understanding.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INLINE ANIMATIONS -->
+<style>
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatIcon {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes floatProcess {
+    0%,100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(10px); }
+}
+</style>
+
+
+<!-- TESTIMONIALS -->
+<section style="margin-top:120px;text-align:center;padding:60px 20px;position:relative;background:linear-gradient(135deg, rgba(0,234,255,0.03), rgba(0,255,157,0.03)); overflow:hidden;">
+
+    <!-- Decorative floating icons -->
+    <div style="position:absolute; top:5%; left:10%; font-size:2rem; opacity:0.1; animation:floatTest 6s ease-in-out infinite alternate;">🌦️</div>
+    <div style="position:absolute; bottom:10%; right:12%; font-size:2.5rem; opacity:0.1; animation:floatTest 5s ease-in-out infinite alternate-reverse;">💧</div>
+
+    <h2 style="margin-bottom:40px;font-size:2.4rem;color:#00eaff;animation:fadeInUp 1.5s ease;">What Our Users Say</h2>
+
+    <div class="row g-4">
+
+        <!-- Testimonial 1 -->
+        <div class="col-md-4">
+            <div style="
+                background:rgba(255,255,255,0.08);
+                padding:35px;
+                border-radius:25px;
+                height:100%;
+                transition:0.5s;
+                text-align:center;
+                animation:fadeInUp 1.6s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.4)';"
+            onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='none';">
+
+                <img src="/static/images/Alexx.jpg" alt="Alex J." style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:3px solid #00eaff;">
+
+                <p style="font-size:1rem; opacity:0.9; line-height:1.5;">
+                    "This platform helped me plan my trips with accurate weather forecasts! It’s reliable and user-friendly."
+                </p>
+                <h6 style="margin-top:15px;color:#00eaff;">- Alex J.</h6>
+            </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="col-md-4">
+            <div style="
+                background:rgba(255,255,255,0.08);
+                padding:35px;
+                border-radius:25px;
+                height:100%;
+                transition:0.5s;
+                text-align:center;
+                animation:fadeInUp 1.8s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.4)';"
+            onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='none';">
+
+                <img src="/static/images/Priya.jpg" alt="Priya S." style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:3px solid #00eaff;">
+
+                <p style="font-size:1rem; opacity:0.9; line-height:1.5;">
+                    "Fast and accurate! I check daily for my farm and gardening needs. Makes planning so much easier."
+                </p>
+                <h6 style="margin-top:15px;color:#00eaff;">- Priya S.</h6>
+            </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="col-md-4">
+            <div style="
+                background:rgba(255,255,255,0.08);
+                padding:35px;
+                border-radius:25px;
+                height:100%;
+                transition:0.5s;
+                text-align:center;
+                animation:fadeInUp 2s ease;
+            "
+            onmouseover="this.style.transform='translateY(-12px) scale(1.05)'; this.style.boxShadow='0 20px 50px rgba(0,255,200,0.4)';"
+            onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.boxShadow='none';">
+
+                <img src="/static/images/Marcus.jpg" alt="Michael R." style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin-bottom:15px; border:3px solid #00eaff;">
+
+                <p style="font-size:1rem; opacity:0.9; line-height:1.5;">
+                    "Love the visual graphs for wind and humidity—it makes data easy to understand at a glance."
+                </p>
+                <h6 style="margin-top:15px;color:#00eaff;">- Michael R.</h6>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INLINE ANIMATIONS -->
+<style>
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes floatTest {
+    0%,100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(10px); }
+}
+</style>
+
+
+{% endblock %}
